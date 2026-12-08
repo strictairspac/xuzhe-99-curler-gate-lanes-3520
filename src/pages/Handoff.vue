@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { exportHandoff } from '../core/exports'
 import { meta, rowTime } from '../core/workspace'
 import { useWorkspace, workspace } from '../store'
+import GateSheet from '../components/GateSheet.vue'
 import ResultPanel from '../components/ResultPanel.vue'
 import SectionHead from '../components/SectionHead.vue'
 
@@ -41,7 +42,10 @@ function choose(id: string) {
           <p v-if="!signed && app.state.role !== 'reviewer'">请切换到复核员签发。</p>
         </section>
       </div>
-      <ResultPanel :result="run.result" />
+      <div class="result-stack">
+        <ResultPanel :result="run.result" />
+        <GateSheet :gates="run.result.gates ?? []" />
+      </div>
     </div>
     <section v-else class="empty">暂无结果。<RouterLink class="app-link" to="/workbench">前往{{ meta.modules[2] }}</RouterLink></section>
   </main>

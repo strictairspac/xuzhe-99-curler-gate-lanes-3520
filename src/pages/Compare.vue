@@ -31,11 +31,15 @@ const groups = computed(() => {
     finding.id, [finding.value, finding.detail, { good: '通过', warn: '需复核', neutral: '记录' }[finding.tone]].join(' · '),
   ]))
   const titles = new Map([...left.result.findings, ...right.result.findings].map(finding => [finding.id, finding.title]))
+  const gateAttempts = (run: typeof left) => new Map((run.result.gates ?? []).map(gate => [
+    gate.gateId, `采用「${gate.attempt || '无'}」· ${gate.statusLabel}`,
+  ]))
   return [
     { title: '方案参数', rows: rows(parameters(left.parameters), parameters(right.parameters), fieldLabels) },
     { title: '结果指标', rows: rows(metrics(left), metrics(right)) },
     { title: '逐项发现', rows: rows(findings(left), findings(right), titles) },
     { title: '参与演算的记录', rows: rows(new Map(left.inputs.map(name => [name, '已选'])), new Map(right.inputs.map(name => [name, '已选']))) },
+    { title: '门位采用试推', rows: rows(gateAttempts(left), gateAttempts(right)) },
   ]
 })
 </script>

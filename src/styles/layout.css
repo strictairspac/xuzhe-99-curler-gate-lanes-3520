@@ -75,3 +75,19 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
   .filters { grid-template-columns: 1fr 1fr; }
   .filters small { grid-column: 1 / -1; }
 }
+
+.gate-checklist { max-height: 260px; }
+.gate-choice { border-bottom: 1px solid var(--line); padding: 8px 0; display: grid; gap: 6px; }
+.gate-choice:last-child { border-bottom: 0; }
+.gate-head { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.gate-head small { color: var(--muted); }
+.attempt-list { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 21px; }
+.attempt-chip { display: grid; gap: 1px; text-align: left; font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.attempt-chip[aria-pressed=true] { border-color: var(--accent); background: var(--panel-strong); font-weight: 600; }
+.attempt-chip small { color: var(--muted); font-weight: 400; }
+.gate-sheet { grid-column: 1 / -1; }
+.gate-sheet table small { display: block; color: var(--muted); font-weight: 400; }
+.adopt-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.attempt-detail { margin-top: 12px; font-size: 13px; }
+.attempt-detail ul { padding-left: 18px; display: grid; gap: 6px; }
+.attempt-detail .attempt-note { display: block; color: var(--muted); }

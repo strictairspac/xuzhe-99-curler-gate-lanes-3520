@@ -16,12 +16,12 @@ export function validateFields(fields: Field[], values: Parameters) {
   return ''
 }
 
-export function emptyRecord(fields: Field[]): Item {
+export function emptyRecord(fields: Field[], gateId = ''): Item {
   const values: Record<string, InputValue> = {}
   for (const field of fields) {
     values[field.key] = field.type === 'select' ? (field.options?.[0] ?? '') : ''
   }
-  return { id: '', name: '', group: '', values, note: '' }
+  return { id: '', gateId, attempt: '甲', name: '', group: '', values, note: '' }
 }
 
 export function fieldValue(raw: string, field: Field): InputValue {
